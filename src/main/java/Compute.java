@@ -1,4 +1,3 @@
-import com.mycompany.rmiproyecto.Task;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 
