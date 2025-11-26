@@ -10,4 +10,18 @@
         <maven.compiler.release>24</maven.compiler.release>
         <exec.mainClass>com.mycompany.rmiproyecto.RMIProyecto</exec.mainClass>
     </properties>
+    <dependencies>
+            <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.10.0</version>
+        <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.13.0-M3</version>
+            <type>jar</type>
+        </dependency>
+    </dependencies>
 </project>
