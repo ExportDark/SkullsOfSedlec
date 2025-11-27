@@ -5,17 +5,18 @@ import java.util.List;
 
 public class juegos {
 
-    String[] tipos = {"Rey", "Campesino", "Vacio"};
+    String[] tipos = {"Rey", "Campesino", "Sacerdote","Criminal","Vacio"};
     int[] niveles = {1, 1, 2, 2, 2, 3, 3, 3, 3};
     List<Carta> x = new ArrayList();
 
     public juegos() {
         x = prepararCartas();
+        
     }
     
     public List<Carta> prepararCartas() {
         for (int i = 0; i < 9; i++) {
-            x.add(new Carta(tipos[(int) (Math.random() * 3)], niveles[i]));
+            x.add(new Carta(tipos[(int) (Math.random() * 3)], tipos[(int) (Math.random() * 3)], i));
         }
         return x;
     }

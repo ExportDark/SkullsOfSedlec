@@ -1,23 +1,30 @@
 package jueguito;
 
+import java.util.List;
+
 public class Carta {
 
-    private String tipo;
+    private String arriba;
+    private String abajo;
     private int nivel;
     private int puntuacion;
+    private List<Carta> vecinos;
 
     public Carta() {
     }
 
-    public Carta(String tipo, int nivel) {
-        this.tipo = tipo;
+    public Carta(String arriba, String abajo, int nivel) {
+        this.arriba = arriba;
+        this.abajo = abajo;
         this.nivel = nivel;
     }
 
-    public Carta(String tipo, int nivel, int puntuacion) {
-        this.tipo = tipo;
+    public Carta(String arriba, String abajo, int nivel, int puntuacion, List<Carta> vecinos) {
+        this.arriba = arriba;
+        this.abajo = abajo;
         this.nivel = nivel;
         this.puntuacion = puntuacion;
+        this.vecinos = vecinos;
     }
 
     public int getPuntuacion() {
@@ -36,17 +43,9 @@ public class Carta {
         this.nivel = nivel;
     }
 
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
     @Override
     public String toString() {
-        return tipo + " Nivel: " + nivel + " Puntuacion: " + puntuacion;
+        return "Arriba: " + arriba + " Abajo: " + abajo + " Nivel: " + nivel + " Puntuacion: " + puntuacion;
     }
 
 }
