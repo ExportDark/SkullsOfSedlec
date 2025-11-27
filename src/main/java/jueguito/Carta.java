@@ -43,9 +43,34 @@ public class Carta {
         this.nivel = nivel;
     }
 
+    public String getAbajo() {
+        return abajo;
+    }
+
+    public void setArriba(String arriba) {
+        this.arriba = arriba;
+    }
+
+    public String getArriba() {
+        return arriba;
+    }
+
+    public List<Carta> getVecinos() {
+        return vecinos;
+    }
+
+    public void setAbajo(String abajo) {
+        this.abajo = abajo;
+    }
+
+    public void setVecinos(List<Carta> vecinos) {
+        this.vecinos = vecinos;
+    }
+    
+
     @Override
     public String toString() {
-        return "Arriba: " + arriba + " Abajo: " + abajo + " Nivel: " + nivel + " Puntuacion: " + puntuacion;
+        return "["+arriba+"]"+""+"["+abajo+"]";
     }
 
 }
