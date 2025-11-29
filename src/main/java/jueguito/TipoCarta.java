@@ -1,11 +1,12 @@
 package jueguito;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TipoCarta {
     private String tipo;
     private int numeroCarta;
-    private List<TipoCarta> vecinos;
+    private List<TipoCarta> vecinos = new ArrayList<>();
     public TipoCarta() {
     }
     public void setNumeroCarta(int numeroCarta) {
