@@ -5,10 +5,20 @@ import java.util.List;
 
 public class TipoCarta {
     private String tipo;
+    private boolean yaEnamorado;
     private int numeroCarta;
     private List<TipoCarta> vecinos = new ArrayList<>();
     public TipoCarta() {
     }
+
+    public boolean esEnamorado() {
+        return yaEnamorado;
+    }
+
+    public void setYaEnamorado(boolean yaEnamorado) {
+        this.yaEnamorado = yaEnamorado;
+    }
+    
     public void setNumeroCarta(int numeroCarta) {
         this.numeroCarta = numeroCarta;
     }
