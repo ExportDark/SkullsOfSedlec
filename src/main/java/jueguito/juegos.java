@@ -1,6 +1,7 @@
 package jueguito;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class juegos {
@@ -9,6 +10,10 @@ public class juegos {
     List<Carta> x = new ArrayList();
     List<Carta> listaVecinos;
 
+    public juegos(List<Carta>cartas) {
+        x = cartas;
+        setVecinos(x);
+    }
     public juegos() {
         x = prepararCartas();
         setVecinos(x);
@@ -168,24 +173,31 @@ public class juegos {
         int puntos = 0;
         for (Carta enamorado : x) {
             if (enamorado.getArriba().getTipo().equals("Enamorado") && !enamorado.getArriba().esEnamorado()) {
-                for (TipoCarta vecinoArriba : enamorado.getArriba().getVecinos()) {
+                List<TipoCarta>vecinosArriba = enamorado.getArriba().getVecinos();
+                
+                Collections.shuffle(vecinosArriba);
+                for (TipoCarta vecinoArriba : vecinosArriba) {
                     if (vecinoArriba.getTipo().equals("Enamorado") && !vecinoArriba.esEnamorado()) {
-                        System.out.println("CartaActualArriba: "+enamorado.getNumeroCarta()+" "+enamorado.getArriba().getTipo());
-                        System.out.println("Vecino: "+vecinoArriba.getNumeroCarta()+" "+vecinoArriba.getTipo());
+                        System.out.println("CartaActualArriba: " + enamorado.getNumeroCarta() + " " + enamorado.getArriba().getTipo());
+                        System.out.println("Vecino: " + vecinoArriba.getNumeroCarta() + " " + vecinoArriba.getTipo());
                         enamorado.getArriba().setYaEnamorado(true);
                         vecinoArriba.setYaEnamorado(true);
                         puntos++;
+                        break;
                     }
                 }
             }
             if (enamorado.getAbajo().getTipo().equals("Enamorado") && !enamorado.getAbajo().esEnamorado()) {
-                for (TipoCarta vecinoAbajo : enamorado.getAbajo().getVecinos()) {
+                List<TipoCarta>vecinosAbajo = enamorado.getAbajo().getVecinos();
+                Collections.shuffle(vecinosAbajo);
+                for (TipoCarta vecinoAbajo : vecinosAbajo) {
                     if (vecinoAbajo.getTipo().equals("Enamorado") && !vecinoAbajo.esEnamorado()) {
-                        System.out.println("CartaActualAbajo: "+enamorado.getNumeroCarta()+" "+enamorado.getAbajo().getTipo());
-                        System.out.println("Vecino: "+vecinoAbajo.getNumeroCarta()+" "+vecinoAbajo.getTipo());
+                        System.out.println("CartaActualAbajo: " + enamorado.getNumeroCarta() + " " + enamorado.getAbajo().getTipo());
+                        System.out.println("Vecino: " + vecinoAbajo.getNumeroCarta() + " " + vecinoAbajo.getTipo());
                         enamorado.getAbajo().setYaEnamorado(true);
                         vecinoAbajo.setYaEnamorado(true);
                         puntos++;
+                        break;
                     }
                 }
             }
@@ -199,8 +211,8 @@ public class juegos {
             if (criminal.getArriba().getTipo().equals("Criminal")) {
                 for (TipoCarta vecinoArriba : criminal.getArriba().getVecinos()) {
                     if (vecinoArriba.getTipo().equals("Sacerdote")) {
-                        System.out.println("CartaActualArriba: "+criminal.getNumeroCarta()+" "+criminal.getArriba().getTipo());
-                        System.out.println("Vecino: "+vecinoArriba.getNumeroCarta()+" "+vecinoArriba.getTipo());
+                        System.out.println("CartaActualArriba: " + criminal.getNumeroCarta() + " " + criminal.getArriba().getTipo());
+                        System.out.println("Vecino: " + vecinoArriba.getNumeroCarta() + " " + vecinoArriba.getTipo());
                         puntos++;
                         break;
                     }
@@ -209,8 +221,8 @@ public class juegos {
             if (criminal.getAbajo().getTipo().equals("Criminal")) {
                 for (TipoCarta vecinoAbajo : criminal.getAbajo().getVecinos()) {
                     if (vecinoAbajo.getTipo().equals("Sacerdote")) {
-                        System.out.println("CartaActualAbajo: "+criminal.getNumeroCarta()+" "+criminal.getAbajo().getTipo());
-                        System.out.println("Vecino: "+vecinoAbajo.getNumeroCarta()+" "+vecinoAbajo.getTipo());
+                        System.out.println("CartaActualAbajo: " + criminal.getNumeroCarta() + " " + criminal.getAbajo().getTipo());
+                        System.out.println("Vecino: " + vecinoAbajo.getNumeroCarta() + " " + vecinoAbajo.getTipo());
                         puntos++;
                         break;
                     }
@@ -270,17 +282,28 @@ public class juegos {
     }
 
     public void imprimirJuego() {
-        int cont = 0;
-        x.clear();
-        x = prepararCartas();
-        setVecinos(x);
-        for (Carta carta : x) {
-            System.out.print(carta + "   ");  // ← espacio entre cartas
+        int[] cortes = {2, 5, 9};
+        int index = 0;
 
-            if (cont == 1 || cont == 4 || cont == 8) {
-                System.out.print("\n");
+        int maxCartas = 4;         // la fila más larga
+        int ancho = 12;            // ancho fijo por carta
+
+        for (int fila = 0; fila < cortes.length; fila++) {
+            int cartasEnFila = (fila == 0) ? 2 : (fila == 1) ? 3 : 4;
+            int espacios = (maxCartas - cartasEnFila) * (ancho / 2);
+            System.out.print(" ".repeat(espacios));
+            for (int i = index; i < cortes[fila]; i++) {
+                String arriba = "[" + x.get(i).getArriba().getTipo() + "]";
+                System.out.printf("%-" + ancho + "s", arriba);
             }
-            cont++;
+            System.out.print("\n");
+            System.out.print(" ".repeat(espacios));
+            for (int i = index; i < cortes[fila]; i++) {
+                String abajo = "[" + x.get(i).getAbajo().getTipo() + "]";
+                System.out.printf("%-" + ancho + "s", abajo);
+            }
+            System.out.print("\n\n");
+            index = cortes[fila];
         }
     }
 
